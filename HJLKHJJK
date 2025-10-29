@@ -1,0 +1,228 @@
+task.wait(1)
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "VIPGui"
+gui.ResetOnSpawn = false
+gui.Parent = playerGui
+
+local blurBg = Instance.new("Frame")
+blurBg.Size = UDim2.new(1,0,1,0)
+blurBg.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+blurBg.BackgroundTransparency = 0.4
+blurBg.Parent = gui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 380, 0, 380)
+frame.Position = UDim2.new(0.5, -190, 0.5, -190)
+frame.BackgroundColor3 = Color3.fromRGB(23, 24, 35)
+frame.BorderSizePixel = 0
+frame.Parent = blurBg
+
+local frameCorner = Instance.new("UICorner")
+frameCorner.CornerRadius = UDim.new(0, 25)
+frameCorner.Parent = frame
+
+local vipCircle = Instance.new("Frame")
+vipCircle.Size = UDim2.new(0, 80, 0, 80)
+vipCircle.Position = UDim2.new(0.5, -40, 0, 25)
+vipCircle.BackgroundColor3 = Color3.fromRGB(50, 100, 255)
+vipCircle.BorderSizePixel = 0
+vipCircle.Parent = frame
+
+local vipCorner = Instance.new("UICorner")
+vipCorner.CornerRadius = UDim.new(1, 0)
+vipCorner.Parent = vipCircle
+
+local vipText = Instance.new("TextLabel")
+vipText.Size = UDim2.new(1, 0, 1, 0)
+vipText.BackgroundTransparency = 1
+vipText.Text = "VIP"
+vipText.Font = Enum.Font.GothamBold
+vipText.TextSize = 28
+vipText.TextColor3 = Color3.fromRGB(255, 255, 255)
+vipText.Parent = vipCircle
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0, 0, 0, 120)
+title.BackgroundTransparency = 1
+title.Text = "VIP Server Required"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 24
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Parent = frame
+
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.new(1, -60, 0, 40)
+subtitle.Position = UDim2.new(0, 30, 0, 160)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "Please enter your VIP server link to continue"
+subtitle.Font = Enum.Font.Gotham
+subtitle.TextSize = 16
+subtitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+subtitle.TextWrapped = true
+subtitle.Parent = frame
+
+local textbox = Instance.new("TextBox")
+textbox.Size = UDim2.new(0.8, 0, 0, 45)
+textbox.Position = UDim2.new(0.1, 0, 0, 220)
+textbox.PlaceholderText = "Paste your VIP server link here..."
+textbox.Text = ""
+textbox.Font = Enum.Font.Gotham
+textbox.TextSize = 16
+textbox.BackgroundColor3 = Color3.fromRGB(35, 36, 55)
+textbox.TextColor3 = Color3.fromRGB(255, 255, 255)
+textbox.BorderSizePixel = 0
+textbox.Parent = frame
+
+local textCorner = Instance.new("UICorner")
+textCorner.CornerRadius = UDim.new(0, 10)
+textCorner.Parent = textbox
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0.8, 0, 0, 50)
+button.Position = UDim2.new(0.1, 0, 0, 290)
+button.Text = "Continue"
+button.Font = Enum.Font.GothamBold
+button.TextSize = 18
+button.BackgroundColor3 = Color3.fromRGB(40, 50, 90)
+button.TextColor3 = Color3.fromRGB(180, 180, 180)
+button.AutoButtonColor = false
+button.BorderSizePixel = 0
+button.Parent = frame
+
+local btnCorner = Instance.new("UICorner")
+btnCorner.CornerRadius = UDim.new(0, 10)
+btnCorner.Parent = button
+
+textbox:GetPropertyChangedSignal("Text"):Connect(function()
+	if textbox.Text ~= "" then
+		button.BackgroundColor3 = Color3.fromRGB(0, 102, 255)
+		button.TextColor3 = Color3.fromRGB(255, 255, 255)
+	else
+		button.BackgroundColor3 = Color3.fromRGB(40, 50, 90)
+		button.TextColor3 = Color3.fromRGB(180, 180, 180)
+	end
+end)
+
+button.MouseButton1Click:Connect(function()
+	if textbox.Text ~= "" then
+		gui:Destroy()
+		
+		local TweenService = game:GetService("TweenService")
+		local player = game.Players.LocalPlayer
+		local playerGui = player:WaitForChild("PlayerGui")
+
+		local screenGui = Instance.new("ScreenGui")
+		screenGui.Name = "FusionScriptGUI"
+		screenGui.Parent = playerGui
+
+		local frame = Instance.new("Frame")
+		frame.Size = UDim2.new(0, 280, 0, 120)
+		frame.Position = UDim2.new(0.5, -140, 0.5, -60)
+		frame.BackgroundColor3 = Color3.new(0, 0, 0)
+		frame.BackgroundTransparency = 0.5
+		frame.Parent = screenGui
+
+		local frameCorner = Instance.new("UICorner")
+		frameCorner.CornerRadius = UDim.new(0, 15)
+		frameCorner.Parent = frame
+
+		local frameStroke = Instance.new("UIStroke")
+		frameStroke.Color = Color3.new(1, 1, 1)
+		frameStroke.Thickness = 2
+		frameStroke.Parent = frame
+
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.new(1, 0, 0, 30)
+		label.Position = UDim2.new(0, 0, 0, 0)
+		label.BackgroundTransparency = 1
+		label.Text = "@FusionScript"
+		label.TextColor3 = Color3.new(1, 1, 1)
+		label.Font = Enum.Font.SourceSansBold
+		label.TextSize = 24
+		label.Parent = frame
+
+		local button = Instance.new("TextButton")
+		button.Size = UDim2.new(0, 200, 0, 50)
+		button.Position = UDim2.new(0.5, -100, 0.5, -25)
+		button.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+		button.TextColor3 = Color3.fromRGB(255, 255, 255)
+		button.Font = Enum.Font.GothamSemibold
+		button.TextSize = 18
+		button.Text = "Dupe of the Best Brainrot"
+		button.TextWrapped = true
+		button.TextStrokeTransparency = 0.5
+		button.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+		button.Parent = frame
+
+		local buttonCorner = Instance.new("UICorner")
+		buttonCorner.CornerRadius = UDim.new(0, 10)
+		buttonCorner.Parent = button
+
+		local buttonStroke = Instance.new("UIStroke")
+		buttonStroke.Color = Color3.fromRGB(255, 255, 255)
+		buttonStroke.Thickness = 2
+		buttonStroke.Parent = button
+
+		local gradient = Instance.new("UIGradient")
+		gradient.Color = ColorSequence.new{
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(40, 40, 40)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(70, 70, 70))
+		}
+		gradient.Rotation = 90
+		gradient.Parent = button
+
+		button.MouseButton1Click:Connect(function()
+			button.Active = false
+			local tween = TweenService:Create(button, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0, 220, 0, 55)})
+			tween:Play()
+			tween.Completed:Connect(function()
+				local tweenBack = TweenService:Create(button, TweenInfo.new(0.1), {Size = UDim2.new(0, 200, 0, 50)})
+				tweenBack:Play()
+				tweenBack.Completed:Connect(function()
+					button.Active = true
+				end)
+			end)
+		end)
+
+		local UserInputService = game:GetService("UserInputService")
+		local dragging = false
+		local dragInput, mousePos, framePos
+
+		frame.InputBegan:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.MouseButton1 then
+				dragging = true
+				mousePos = input.Position
+				framePos = frame.Position
+
+				input.Changed:Connect(function()
+					if input.UserInputState == Enum.UserInputState.End then
+						dragging = false
+					end
+				end)
+			end
+		end)
+
+		frame.InputChanged:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.MouseMovement then
+				dragInput = input
+			end
+		end)
+
+		UserInputService.InputChanged:Connect(function(input)
+			if input == dragInput and dragging then
+				local delta = input.Position - mousePos
+				frame.Position = UDim2.new(
+					framePos.X.Scale,
+					framePos.X.Offset + delta.X,
+					framePos.Y.Scale,
+					framePos.Y.Offset + delta.Y
+				)
+			end
+		end)
+	end
+end)
